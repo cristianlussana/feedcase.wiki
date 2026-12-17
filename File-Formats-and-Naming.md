@@ -19,7 +19,9 @@ All CASE v3 files are **byte-compatible with CASE v2**:
 * **ECA&D:** `z` integer, `lon`/`lat` 6 decimals, `value` **2 decimals**, never scientific notation.
 
 ## 3. Atomic Merge Write Policy
-Every write **merges** with the existing file (never blindly overwrites):
-1. Read existing file (if any) and merge by `sourceId` (newest value and coordinates win; old-only stations are kept).
-2. Write to `<name>.txt.part` in the same folder.
-3. Commit with atomic `os.replace` (stays on the same Lustre filesystem; immune to read-only OST overwrite failures).
+
+Because multiple cycles (`hourly`, `catchup`, `daily`, `dailylate`) update overlapping time windows while downstream jobs read the same `.txt` files on Lustre, `feedcase` never overwrites an existing output file in place.
+
+1. **Merge by `sourceId`:** If the target file already exists, existing rows are loaded and merged with the newly fetched rows. New values update matching stations, while previously saved stations absent from the new response are preserved (preventing partial API outages from wiping out good data).
+2. **Write to a temp file in the same directory:** The complete merged output is written to a temporary file on Lustre next to the target file (never in `/tmp`, so the final rename stays on the same filesystem).
+3. **Atomic replace:** Once closed and flushed, the temp file is renamed over the target file (`os.replace`). Downstream readers always see either the complete previous file or the complete new file—never a truncated or half-written one.
