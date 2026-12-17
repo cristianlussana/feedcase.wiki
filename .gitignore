@@ -1,0 +1,14 @@
+# Editor / OS temp files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.*.swp
+.vscode/
+.idea/
+
+# Local drafts / scratch notes
+*.draft.md
+*.bak
+*.tmp
