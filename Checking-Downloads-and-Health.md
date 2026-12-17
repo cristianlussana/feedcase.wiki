@@ -69,6 +69,6 @@ cat $(ls -t $V3/compare/$(date -u +%Y/%m)/compare_*.txt | head -n 1)
 
 ## 7. Other Monitoring
 
-* **Plots:** `case2_plot_numdata.sh` pointed at `case_real_v3` → `/lustre/storeB/project/metkl/senorge2/lab/case_monitor/*.png`
+* **Plots (currently CASE v2):** `/home/klimatop/scripts/r8/case/case2_plot_numdata.sh` runs every 5 hours (`0 */5 * * *` under `klimatop`), calling `/home/klimatop/projects/r8/case_real_v2/source/case_plot_numdata.r` on `case_real_v2/raw/{day,hour01}` → `/lustre/storeB/project/metkl/senorge2/lab/case_monitor/*.png`. *(Not yet switched to `case_real_v3`.)*
 * **Missing-file checks:** CASE v3 hourly/daily files are integrated into `finis` (`finis_endofday` / `finis_halfday`).
 ````
