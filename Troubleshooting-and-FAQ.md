@@ -7,4 +7,3 @@
 * **`itemlimit` in Frost v1:** Never use it—it truncates silently with no warning.
 * **SMHI elevation looks like `2.0` m:** You read `station.height` from per-station `data.json` (sensor height above ground) instead of `station.json`.
 * **ECA&D build stops with `"ELEID guard"`:** Upstream added an ELEID or changed its description. Inspect `elements.txt` and add it to `[ecad.eleids]` in `config/case_v3_storeB.toml`.
-* **Push to `feedcase.wiki.git` fails with `no mutual signature supported`:** Old RSA SSH key. Use an `ed25519` key or HTTPS with a personal access token (deploy keys cannot push to wikis).
