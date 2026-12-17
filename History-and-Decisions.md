@@ -1,13 +1,13 @@
 # History & Decisions
 
 ## Key Design Decisions (11–15 Dec 2026)
-* **Python + `uv`**, repo `cristianlussana/feedcase`, running as `klimatop` on `operational-r8.q`[cite: 1].
-* **No `/tmp` anywhere** — all temp files, logs, staging, and `pytest --basetemp` stay on Lustre[cite: 1].
-* **Store B first, then Store A**; CASE v2 and v3 run in parallel for months[cite: 1].
-* **Everything runs on PPI** (SMHI workstation `driver.sh` retired)[cite: 1].
-* **Values as close to CASE v2 as possible**; always merge writes; `frac_rule = "per_station"` default[cite: 1].
-* **One time convention** across Frost, FMI, SMHI (`RR` +1 day shift for FMI/SMHI)[cite: 1].
-* **History:** `copyv2` (CASE v2 gaps) + SMHI `corrected-archive` + Frost/FMI later + ECA&D 1957+ (later 1850+)[cite: 1, 3].
+* **Python + `uv`**, repo `cristianlussana/feedcase`, running as `klimatop` on `operational-r8.q`.
+* **No `/tmp` anywhere** — all temp files, logs, staging, and `pytest --basetemp` stay on Lustre.
+* **Store B first, then Store A**; CASE v2 and v3 run in parallel for months.
+* **Everything runs on PPI** (SMHI workstation `driver.sh` retired).
+* **Values as close to CASE v2 as possible**; always merge writes; `frac_rule = "per_station"` default.
+* **One time convention** across Frost, FMI, SMHI (`RR` +1 day shift for FMI/SMHI).
+* **History:** `copyv2` (CASE v2 gaps) + SMHI `corrected-archive` + Frost/FMI later + ECA&D 1957+ (later 1850+).
 
 ## Patch Log (`0001`–`0019`)
 | Patch | Date | Summary |
@@ -29,4 +29,4 @@
 | `0015` | 14 Dec 2026 | `feedcase ecad build \| compare \| install`, ELEID guard (109 tests) |
 | `0016`–`0017` | 15 Dec 2026 | Retry cut-off responses; `prefer_hourly_elements` ranked for `RR_1`/`RR_010` (111 tests) |
 | `0018` | 15 Dec 2026 | `sge/feedcase_ecad.sh` (ECA&D release `20260812` installed: 1 487 735 files) |
-| `0019` | 15 Dec 2026 | `feedcase copyv2`, `ecad install` guard fix, `sge/feedcase_run.sh` (116 tests)[cite: 1, 3] |
+| `0019` | 15 Dec 2026 | `feedcase copyv2`, `ecad install` guard fix, `sge/feedcase_run.sh` (116 tests) |

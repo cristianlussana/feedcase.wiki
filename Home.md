@@ -50,7 +50,7 @@ Each observation row carries inline metadata (`sourceId;lon;lat;z;value`). We di
   * *ECA&D:* Flag `0` (valid) only.
 * **CASE / Aggregation QC (Derived rules):** Local rules during file creation and aggregation (`-1` → `0` for FMI/Frost RR, single-gap linear interpolation in hourly windows, `≥ 5/6` for `RR_010`, `≥ 90%` per station for daily windows).
 * **Downstream QC (`dqc`, NGCD prep):** Spatial/climatological checks applied after reading CASE files (TITAN/`titanlib`: duplicates within 3 km, elevation 0–2500 m, plausibility, climatological limits, buddy check, SCT), stored in the `dqc` column of `ngcd_case_{var}_D.txt`.
-```[cite: 1, 2, 3]
+```
 
 ---
 
@@ -114,4 +114,4 @@ Base root: **`/lustre/storeB/project/metkl/senorge2/case/case_real_v3/`**
 * `sge/feedcase_run.sh` — generic SGE runner.
 * `sge/crontab_case_v3.txt` — reference copy of the CASE v3 crontab block.
 * `docs/` — technical notes maintained alongside patches (`docs/frost.md`, `docs/ecad.md`).
-```[cite: 1, 2, 3]
+```
