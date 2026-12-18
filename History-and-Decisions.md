@@ -9,7 +9,7 @@
 * **One time convention** across Frost, FMI, SMHI (`RR` +1 day shift for FMI/SMHI).
 * **History:** `copyv2` (CASE v2 gaps) + SMHI `corrected-archive` + Frost/FMI later + ECA&D 1957+ (later 1850+).
 
-## Patch Log (`0001`–`0019`)
+## Patch Log (`0001`–`0022`)
 | Patch | Date | Summary |
 |---|---|---|
 | `0001` | 12 Dec 2026 | Skeleton: `uv` project, TOML config, byte-compatible writer, atomic merge (35 tests) |
@@ -30,3 +30,6 @@
 | `0016`–`0017` | 15 Dec 2026 | Retry cut-off responses; `prefer_hourly_elements` ranked for `RR_1`/`RR_010` (111 tests) |
 | `0018` | 15 Dec 2026 | `sge/feedcase_ecad.sh` (ECA&D release `20260812` installed: 1 487 735 files) |
 | `0019` | 15 Dec 2026 | `feedcase copyv2`, `ecad install` guard fix, `sge/feedcase_run.sh` (116 tests) |
+| `0020` | 16 Dec 2026 | `copyv2`: plain copy with byte check and one retry; failed files skipped and listed (118 tests) |
+| `0021` | 18 Dec 2026 | An empty (0-byte) station file has no stations (CASE v2 file copied by `copyv2` stopped the SMHI 2022 archive run) (119 tests) |
+| `0022` | 18 Dec 2026 | `known_missing`: SN16040, SN50570 TA removed (served by Frost v1 since 14 Dec 2026) |

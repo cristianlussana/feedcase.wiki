@@ -6,11 +6,11 @@ CASE v2 and CASE v3 run side by side for months; CASE v2 is never modified. The 
 ```bash
 cd ~/projects/r8/feedcase
 
-# Compare one day
-uv run --frozen feedcase compare --config config/case_v3_storeB.toml --date 2026-12-12
+# Compare one day (several days: --from D1 --to D2)
+uv run --frozen feedcase compare --config config/case_v3_storeB.toml --from 2026-12-12
 
 # Query Frost v1 directly to classify "unknown" missing stations
-uv run --frozen feedcase compare --config config/case_v3_storeB.toml --date 2026-12-12 --explain
+uv run --frozen feedcase compare --config config/case_v3_storeB.toml --from 2026-12-12 --explain
 ```
 
 `--explain` labels each missing Frost station as: `present` (CASE v3 bug / late arrival), `no_location`, `too_few`, `qc_dropped`, `other_level_sensor`, `no_value`, `not_in_frost_v1`, or `not_checked` (`TAMRR`, window files). Results go to `explain_D.{csv,txt}`.

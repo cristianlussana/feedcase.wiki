@@ -6,13 +6,13 @@ Result: `ecad_{Norway,Sweden,Finland,others}_{TG,TX,TN,RR}[ELEID]_YYYYMMDD.txt` 
 ```bash
 cd /lustre/storeB/project/metkl/senorge2/ECA
 mkdir ECA_new && cd ECA_new
-U=[https://knmi-ecad-assets-prd.s3.amazonaws.com/download](https://knmi-ecad-assets-prd.s3.amazonaws.com/download)
+U=https://knmi-ecad-assets-prd.s3.amazonaws.com/download
 for v in tg tx tn rr; do wget -q $U/ECA_nonblend_$v.zip; done
-wget -q \$U/ECA_all_stations.txt && mv ECA_all_stations.txt stations.txt
-for v in tg tx tn rr; do unzip -q ECA_nonblend_$v.zip -d${v^^}; done
-R=\$(grep -o '[0-9][0-9]-[0-9][0-9]-[0-9]\{4\}' TG/date_timestamp.txt | head -1 | awk -F- '{print \$3\$2\$1}')
-echo "release \$R"
-cd .. && mv ECA_new ECA_\$R && ln -sfn ECA_\$R ECA_latest
+wget -q $U/ECA_all_stations.txt && mv ECA_all_stations.txt stations.txt
+for v in tg tx tn rr; do unzip -q ECA_nonblend_$v.zip -d ${v^^}; done
+R=$(grep -o '[0-9][0-9]-[0-9][0-9]-[0-9]\{4\}' TG/date_timestamp.txt | head -1 | awk -F- '{print $3$2$1}')
+echo "release $R"
+cd .. && mv ECA_new ECA_$R && ln -sfn ECA_$R ECA_latest
 ```
 
 ## 2. Build, Compare, Install (as `klimatop`, SGE jobs)
@@ -20,14 +20,15 @@ cd .. && mv ECA_new ECA_\$R && ln -sfn ECA_\$R ECA_latest
 cd ~/projects/r8/feedcase
 L=/lustre/storeB/project/metkl/senorge2/case/case_real_v3/log/sge
 V3=/lustre/storeB/project/metkl/senorge2/case/case_real_v3
+R=20261111           # release, as printed in step 1
 LAST=2026-10-31      # last day of the release
 
-qsub -o \$L/ecad_build_$R.log sge/feedcase_ecad.sh build --from 1957-01-01 --to$LAST
+qsub -o $L/ecad_build_$R.log sge/feedcase_ecad.sh build --from 1957-01-01 --to $LAST
 # when the log ends with "exit 0":
-qsub -o \$L/ecad_compare_$R.log sge/feedcase_ecad.sh compare --release$R --ref $V3/raw/day --from 1957-01-01 --to$LAST
-# read the report in \$V3/ecad/reports/, then:
-uv run --frozen feedcase ecad install --config config/case_v3_storeB.toml --release \$R --dry-run
-qsub -o \$L/ecad_install_$R.log sge/feedcase_ecad.sh install --release$R
+qsub -o $L/ecad_compare_$R.log sge/feedcase_ecad.sh compare --release $R --ref $V3/raw/day --from 1957-01-01 --to $LAST
+# read the report in $V3/ecad/reports/, then:
+uv run --frozen feedcase ecad install --config config/case_v3_storeB.toml --release $R --dry-run
+qsub -o $L/ecad_install_$R.log sge/feedcase_ecad.sh install --release $R
 ```
 
 Check a job: `qstat -u klimatop`; `tail -3 $L/ecad_<step>_$R.log` (`exit 0` = done).

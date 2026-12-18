@@ -27,7 +27,7 @@ uv lock --upgrade && uv sync
 ```
 
 ## 2. Config File (`config/case_v3_storeB.toml`)
-All store paths, provider settings, aggregation rules, and guards live in TOML (parsed with stdlib `tomllib`). Store A mirrors Store B with its own `case_v3_storeA.toml`, cron, locks, and logs.
+All store paths, provider settings, aggregation rules, and guards live in TOML (parsed with stdlib `tomllib`). Store A is planned (not set up yet, Dec 2026): it will mirror Store B with its own `case_v3_storeA.toml`, cron, locks, and logs.
 
 Key sections:
 * **`[paths]`** — root under `/lustre/store{A,B}/project/metkl/senorge2/case/case_real_v3/`. Override temporarily with `--path root=...`.

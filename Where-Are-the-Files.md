@@ -1,6 +1,6 @@
 # Where Are the Files?
 
-All operational runs execute as user **`klimatop`** on `ppi-r8login-b2` (SGE queue `operational-r8.q`, project `NVE-Flom`). Store B is the primary system; Store A mirrors the same layout under `/lustre/storeA/`.
+All operational runs execute as user **`klimatop`** on `ppi-r8login-b2` (SGE queue `operational-r8.q`, project `NVE-Flom`). Store B is the primary system and the only one running so far; Store A (planned) will mirror the same layout under `/lustre/storeA/`.
 
 ## 1. Code, Environment & Credentials (Home)
 | What | Path |
